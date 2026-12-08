@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estudi Tisora</title>
+<meta name="claude:search" content="Web de ejemplo para una peluquería ficticia. Muestra servicios con precio y duración, el equipo, horario y un reservador de cita donde se elige servicio, día y hora. Estilo de salón moderno en coral y negro con una ilustración de perfil con melena y tijeras.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a modern neighbourhood salon, confident and clean
+   IDEA the salon's shop window: big coral sign, price list on the mirror
+   PICTURE a stylised side profile with a sweeping cut and open scissors
+   COLOUR white ground, coral dominant field, near-black ink, mint accent
+   TYPE Playfair Display 900 + Karla
+   LAYOUT picture left on coral, title right; phone: title, picture, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141213);--ink:light-dark(#161616,#f5f0ee);--coral:#ff6f61;--deep:#c8443a;--mint:light-dark(#2fb39a,#5fd8bf);--soft:light-dark(#fff1ee,#241a19);--line:light-dark(#f0dcd8,#3a2b29)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Karla,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,48px);margin-bottom:20px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--bg);font:700 16px Karla,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.demo{font-size:13px;opacity:.7}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px}
+.logo{font:900 26px "Playfair Display",serif;text-decoration:none;color:inherit;margin-right:auto}
+.logo span{color:var(--coral)}
+nav a.l{color:inherit;text-decoration:none;font-weight:700;padding:8px 0}
+nav a.l:hover{color:var(--coral)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.art{background:var(--coral);position:relative;min-height:clamp(320px,42vw,520px)}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.cut{transform-origin:330px 250px;animation:snip 2.4s ease-in-out infinite}
+@keyframes snip{50%{transform:rotate(-8deg)}}
+.copy{padding:clamp(28px,5vw,72px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:18px;background:var(--soft)}
+.copy h1{font-size:clamp(42px,6vw,72px)}
+.copy p{margin:0;font-size:19px;max-width:30em}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:700;font-size:15px}
+.facts span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--mint);margin-right:8px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.copy{order:-1}}
+</style>
+<nav><div class="in"><a class="logo" href="#">Estudi <span>Tisora</span></a><a class="l" href="#servicios">Servicios</a><a class="l" href="#equipo">Equipo</a><a class="l" href="#cita">Pedir cita</a></div></nav>
+<header class="hero">
+ <div class="art" aria-hidden="true">
+  <svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice">
+   <defs><linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1a17"/><stop offset="1" stop-color="#5b2f27"/></linearGradient>
+   <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8eef0"/><stop offset="1" stop-color="#9fb0b6"/></linearGradient></defs>
+   <circle cx="250" cy="250" r="200" fill="#ff8a7e"/>
+   <circle cx="250" cy="250" r="150" fill="#ffa69c" opacity=".6"/>
+   <path d="M215 420q-10-60 8-95l70 0q10 40 30 95Z" fill="#f2c3a7"/>
+   <path d="M215 420q-10-60 8-95l20 0q-8 50 4 95Z" fill="#dfa688"/>
+   <path d="M195 210q0-90 85-95q85 2 95 85q6 60-20 100q-12 22-32 28l-60 2q-40-10-58-50q-12-30-10-70Z" fill="#f2c3a7"/>
+   <path d="M360 230q22 8 14 26q-6 10-18 8Z" fill="#f2c3a7"/>
+   <path d="M352 196q6 4 10 0" stroke="#161616" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <path d="M330 290q10 4 18 0" stroke="#c8443a" stroke-width="5" fill="none" stroke-linecap="round"/>
+   <path d="M160 260q-30-120 60-170q90-40 160 20q30 30 20 70q-50-60-130-40q-40 12-50 60q-8 50 10 110q-50-10-70-50Z" fill="url(#hair)"/>
+   <path d="M170 300q-20 40 0 90q20 30 60 30q-40-40-30-100Z" fill="url(#hair)"/>
+   <path d="M210 120q60-40 140 0" stroke="#8a4b3c" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
+   <path d="M190 170q20-50 80-60" stroke="#8a4b3c" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/>
+   <g class="cut" transform="translate(0 0)">
+    <path d="M330 250 L520 170" stroke="url(#steel)" stroke-width="12" stroke-linecap="round"/>
+    <path d="M330 250 L520 300" stroke="url(#steel)" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="330" cy="250" r="9" fill="#161616"/>
+   </g>
+   <g fill="none" stroke="#161616" stroke-width="10"><circle cx="300" cy="230" r="0"/></g>
+   <g transform="translate(480 140)" fill="#2a1a17" opacity=".8"><path d="M0 0q8 10 2 22" stroke="#2a1a17" stroke-width="3" fill="none"/><path d="M14 12q6 10 0 20" stroke="#2a1a17" stroke-width="3" fill="none"/><path d="M-12 20q8 8 4 18" stroke="#2a1a17" stroke-width="3" fill="none"/></g>
+  </svg>
+ </div>
+ <div class="copy">
+  <h1>Tu corte, sin prisas y a tu medida</h1>
+  <p>Corte, color y peinado para mujer, hombre y niños. Te escuchamos antes de coger las tijeras.</p>
+  <div class="acts"><a class="btn" href="#cita">Pedir cita</a><a class="btn ghost" href="#servicios">Ver precios</a></div>
+  <div class="facts"><span>Productos veganos</span><span>Abierto sábados</span><span>Cita en 1 minuto</span></div>
+ </div>
+</header>
+
+<style>
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 40px}
+.svc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.svc b{font-size:18px}.svc small{opacity:.7;font-size:14px}
+.svc .p{font:700 22px "Playfair Display",serif;white-space:nowrap;color:var(--deep);grid-row:span 2;align-self:center}
+:root[data-theme=dark] .svc .p{color:var(--coral)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .svc .p{color:var(--coral)}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:700 15px Karla,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#161616}
+</style>
+<section class="band" id="servicios"><div class="in">
+ <h2>Servicios y precios</h2>
+ <div class="tabs" id="tabs"></div>
+ <div class="list" id="list"></div>
+ <p class="demo">Negocio, equipo y precios de ejemplo para mostrar el diseño.</p>
+</div></section>
+
+<style>
+#equipo{background:var(--ink);color:var(--bg)}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.member svg{width:100%;aspect-ratio:1;border-radius:16px;display:block}
+.member h3{font-size:24px;margin:12px 0 2px}
+.member p{margin:0;opacity:.8}
+@media(max-width:700px){.team{grid-template-columns:1fr}.member{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center}.member h3{margin-top:0}}
+</style>
+<section class="band" id="equipo"><div class="in">
+ <h2>El equipo</h2>
+ <div class="team" id="team"></div>
+</div></section>
+
+<style>
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.panel{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:14px;align-content:start}
+label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:15px}
+input,select{font:16px Karla,sans-serif;min-height:46px;padding:0 12px;border-radius:10px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px}
+.slots button{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px Karla,sans-serif;cursor:pointer;font-variant-numeric:tabular-nums}
+.slots button:disabled{opacity:.35;text-decoration:line-through;cursor:default}
+.slots button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#0d2a24}
+.sum{font-size:18px}.sum b{color:var(--deep)}
+.ok{font-weight:700;color:var(--mint);min-height:1.5em;margin:0}
+@media(max-width:760px){.book{grid-template-columns:1fr}}
+footer{background:var(--coral);color:#161616;padding:28px max(5vw,16px);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+</style>
+<section class="band" id="cita"><div class="in">
+ <h2>Pide tu cita</h2>
+ <div class="book">
+  <div class="panel">
+   <label for="cs">Servicio<select id="cs"></select></label>
+   <label for="cd">Día<input id="cd" type="date"></label>
+   <div><b style="font-size:15px">Hora disponible</b><div class="slots" id="slots" style="margin-top:6px"></div></div>
+  </div>
+  <form class="panel" id="f">
+   <p class="sum" id="sum"></p>
+   <label for="cn">Nombre<input id="cn" required autocomplete="name"></label>
+   <label for="ct">Teléfono<input id="ct" type="tel" required autocomplete="tel"></label>
+   <button class="btn" type="submit">Confirmar cita</button>
+   <p class="ok" id="ok" aria-live="polite"></p>
+  </form>
+ </div>
+</div></section>
+<footer><div class="in"><b>Estudi Tisora</b><span>Carrer de l'Exemple, 8 · Mataró · 93 000 00 01</span><span>Mar–Vie 9:30–20:00 · Sáb 9:00–14:00</span><span>Web de demostración · negocio ficticio</span></div></footer>
+
+<script>
+{
+const S=[
+ {g:"Mujer",n:"Corte y peinado",t:45,p:28},{g:"Mujer",n:"Lavar y peinar",t:30,p:16},{g:"Mujer",n:"Color raíz",t:60,p:35},{g:"Mujer",n:"Mechas balayage",t:150,p:85},{g:"Mujer",n:"Tratamiento hidratante",t:30,p:20},
+ {g:"Hombre",n:"Corte clásico",t:30,p:15},{g:"Hombre",n:"Degradado (fade)",t:40,p:18},{g:"Hombre",n:"Arreglo de barba",t:20,p:10},{g:"Hombre",n:"Corte + barba",t:50,p:24},
+ {g:"Niños",n:"Corte infantil (hasta 12 años)",t:25,p:12},{g:"Niños",n:"Peinado para eventos",t:30,p:15}
+];
+const eur=n=>n+' €',dur=m=>m>=60?`${Math.floor(m/60)} h${m%60?' '+m%60+' min':''}`:m+' min';
+let cat="Todos";
+const tabs=document.getElementById('tabs'),list=document.getElementById('list');
+const drawList=()=>{tabs.innerHTML=["Todos","Mujer","Hombre","Niños"].map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join('');
+ list.innerHTML=S.filter(s=>cat==="Todos"||s.g===cat).map(s=>`<div class="svc"><b>${s.n}</b><span class="p">${eur(s.p)}</span><small>${s.g} · ${dur(s.t)}</small></div>`).join('');};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;drawList();}});
+drawList();
+const T=[["Laura","Color y mechas","#ff6f61","#5b2f27"],["Marc","Corte masculino y barba","#2fb39a","#1f1a17"],["Núria","Peinados y novias","#f6c445","#8a4b3c"]];
+document.getElementById('team').innerHTML=T.map(([n,r,c,h])=>`<div class="member"><svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="${c}"/><circle cx="100" cy="210" r="80" fill="#fff" opacity=".85"/><circle cx="100" cy="95" r="44" fill="#f2c3a7"/><path d="M56 95q0-58 46-56q44 2 44 56q-16-30-46-30t-44 30Z" fill="${h}"/></svg><div><h3>${n}</h3><p>${r}</p></div></div>`).join('');
+const cs=document.getElementById('cs'),cd=document.getElementById('cd'),slots=document.getElementById('slots'),sum=document.getElementById('sum');
+cs.innerHTML=S.map((s,i)=>`<option value="${i}">${s.n} · ${eur(s.p)}</option>`).join('');
+const pad=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const d0=new Date();d0.setDate(d0.getDate()+1);while(d0.getDay()===0||d0.getDay()===1)d0.setDate(d0.getDate()+1);
+cd.value=iso(d0);cd.min=iso(new Date());
+let pick=null;
+const drawSlots=()=>{const d=new Date(cd.value+'T12:00');const wd=d.getDay();const end=wd===6?14:20;const hs=[];
+ if(wd!==0&&wd!==1)for(let h=wd===6?9:9.5;h<end;h+=.5)hs.push(h);
+ const seed=d.getDate()*7+wd;
+ slots.innerHTML=hs.length?hs.map((h,i)=>{const lab=`${Math.floor(h)}:${h%1?'30':'00'}`;const busy=((seed+i*5)%7)<2;return `<button type="button" ${busy?'disabled':''} aria-pressed="${pick===lab}" data-h="${lab}">${lab}</button>`}).join(''):'<p style="margin:0">Cerrado ese día. Elige de martes a sábado.</p>';
+ drawSum();};
+const drawSum=()=>{const s=S[cs.value];const d=new Date(cd.value+'T12:00');const f=d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
+ sum.innerHTML=`<b>${s.n}</b> · ${dur(s.t)} · ${eur(s.p)}<br>${f}${pick?' a las '+pick:' · elige una hora'}`;};
+slots.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled){pick=b.dataset.h;drawSlots();}});
+cd.addEventListener('change',()=>{pick=null;drawSlots();});cs.addEventListener('change',drawSum);
+drawSlots();
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const ok=document.getElementById('ok');
+ if(!pick){ok.textContent='Elige una hora primero.';return;}
+ ok.textContent=`Gracias, ${document.getElementById('cn').value.trim()}. Esto es una demo: en la web real la cita llegaría a la peluquería.`;});
+}
+</script>
+</body>
+</html>

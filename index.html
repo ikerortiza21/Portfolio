@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iker Ortiz · Webs para negocios</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111315);--ink:light-dark(#15171a,#f1f2f4);--acc:#ff6f61;--soft:light-dark(#f4f4f2,#1b1e22);--line:light-dark(#e3e3df,#2c3036)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif}
+.band{padding:clamp(32px,6vw,80px) max(5vw,16px)}
+.in{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px}
+p{max-width:40em;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;margin-top:36px}
+a.card{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--soft)}
+a.card:hover{border-color:var(--acc)}
+.sw{height:120px}
+.card div.t{padding:16px 18px}
+.card b{font-size:20px;display:block}
+.card span{opacity:.75;font-size:15px}
+footer{border-top:1px solid var(--line);font-size:15px}
+</style>
+</head>
+<body>
+<section class="band"><div class="in">
+ <h1>Webs para negocios locales</h1>
+ <p>Diseño y creo páginas web sencillas, rápidas y adaptadas al móvil para bares, peluquerías, talleres y comercios de Mataró y alrededores. Estos son tres ejemplos.</p>
+ <div class="grid">
+  <a class="card" href="bar/"><div class="sw" style="background:linear-gradient(#123c69,#f08a4b)"></div><div class="t"><b>Bar de tapas</b><span>Carta, menú del día, horario y reservas</span></div></a>
+  <a class="card" href="peluqueria/"><div class="sw" style="background:#ff6f61"></div><div class="t"><b>Peluquería</b><span>Servicios, precios, equipo y cita online</span></div></a>
+  <a class="card" href="taller/"><div class="sw" style="background:repeating-linear-gradient(45deg,#ffc400 0 18px,#1d1f22 18px 36px)"></div><div class="t"><b>Taller mecánico</b><span>Servicios, presupuesto orientativo y contacto</span></div></a>
+ </div>
+</div></section>
+<footer class="band"><div class="in">Iker Ortiz · Los negocios de los ejemplos son ficticios.</div></footer>
+</body>
+</html>
